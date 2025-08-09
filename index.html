@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Rakshabandhan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(#fff4f4, #ffdede);
+      overflow-x: hidden;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    /* Falling Rakhis */
+    .rakhi {
+      position: fixed;
+      top: -200px;
+      animation: fall linear infinite;
+      z-index: 9999; /* always above card */
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-200px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(120vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Card Styling */
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+    }
+
+    .card {
+      background: #fffaf3;
+      border: 12px double gold;
+      border-radius: 30px;
+      padding: 40px 30px;
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      position: relative;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      bottom: -20px;
+      left: -20px;
+      right: -20px;
+      border: 4px dashed #ff6f61;
+      border-radius: 40px;
+      z-index: -1;
+      box-shadow: 0 0 20px rgba(255, 105, 97, 0.4);
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: #cc0066;
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: #663300;
+      margin-bottom: 20px;
+    }
+
+    .details p {
+      font-size: 16px;
+      color: #444;
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #aa0033;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 15px;
+      color: #6c2e2e;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Falling Rakhis Script -->
+<script>
+  const RAKHI_SRC = "rakhi2.png"; // Transparent rakhi image
+
+  for (let i = 0; i < 15; i++) {
+    let rakhi = document.createElement("img");
+    rakhi.src = RAKHI_SRC;
+    rakhi.className = "rakhi";
+    rakhi.style.left = Math.random() * 100 + "vw";
+    rakhi.style.animationDuration = (6 + Math.random() * 5) + "s";
+    rakhi.style.width = (60 + Math.random() * 40) + "px"; // smaller 60–100px
+    rakhi.style.transform = `rotate(${Math.random() * 360}deg)`;
+    document.body.appendChild(rakhi);
+  }
+</script>
+
+<!-- Card Content -->
+<div class="container">
+  <div class="card">
+    <h1>Happy Rakshabandhan</h1>
+    <div class="subtitle">To My Dear Sisters ❤️<br> Tai, Mai didi, Trupti didi</div>
+    <div class="details">
+      <p><span class="highlight">"You are my friend, my guide, my partner in mischief,</span> and my forever well-wishers."</p>
+      <p>On this Rakshabandhan, I wish you joy, health, and all the happiness in the world.</p>
+      <p>Thank you for being the light of my life. 🌸</p>
+    </div>
+    <div class="footer">With love always,<br><b>Rudra❤️</b></div>
+  </div>
+</div>
+
+</body>
+</html>
